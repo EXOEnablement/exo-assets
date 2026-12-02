@@ -202,3 +202,19 @@ trigger stopping non-coaches from ever altering a coach rating.
     - Still outstanding before real coachee data: server-side recording of
       terms confirmations; GDPR decisions; portal terms folded into the
       signed client terms.
+
+11. **Server-side terms confirmations (2026-12-02)** — the terms gate's
+    audit trail moved from the browser to the database. New table
+    `terms_confirmations` (user, gate key, terms version, timestamp;
+    unique per user+gate+version) with RLS: users insert/read only their
+    own rows, the coach reads all, nobody updates or deletes. Portal
+    changes (site 6889cd17): live mode fetches the user's confirmations
+    at sign-in (and on session restore) and skips the gate when one
+    exists for the current terms version; confirming writes the row
+    first and only proceeds on success — if the write fails, the user
+    stays on the gate with an error. Demo mode unchanged (localStorage).
+    Verified end to end with a fresh test account: gate appeared on
+    first sign-in, exactly one row landed in the table (version
+    2026-12-02), and the second sign-in went straight in. Canonical
+    schema updated (exo-assets f27ac317). A third test account
+    (test.terms@exoenablement.com) joins the cleanup list.
