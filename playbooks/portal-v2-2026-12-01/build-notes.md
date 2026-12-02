@@ -127,3 +127,13 @@ trigger stopping non-coaches from ever altering a coach rating.
    - **Reset rhythm:** per stage, per cohort, or rolling? Does a coached-retry
      gate count against a standing, and if so, how does that sit with "gate as
      proof of craft, not a fail mark"?
+8. **Terms gate (built 2 Dec 2026, Nick's pattern):** first entry to the SDR and
+   manager spaces passes a minimal gate — one line, a "Read the terms" button
+   (reading optional), and a mandatory tick: "I confirm I have read and agree to
+   the Portal Terms & Privacy Notice." Continue stays disabled until ticked.
+   The full terms live on an in-portal terms page (`renderTermsPage()`), versioned
+   (current: 2026-12-02); a material change bumps the version and re-asks.
+   **Live-mode requirement:** demo stores confirmations in the browser only. Before
+   real coachee data, record confirmations server-side in Supabase (person, terms
+   version, timestamp) — a browser-only record is not an audit trail. Wording and
+   framing: `gdpr-pack/coachee-consent-wording.md`.
