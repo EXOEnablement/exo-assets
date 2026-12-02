@@ -137,3 +137,35 @@ trigger stopping non-coaches from ever altering a coach rating.
    real coachee data, record confirmations server-side in Supabase (person, terms
    version, timestamp) — a browser-only record is not an audit trail. Wording and
    framing: `gdpr-pack/coachee-consent-wording.md`.
+9. **Clunk-reduction fix pass (2 Dec 2026 — Nick's dry-run verdict: "clunky but
+   working well"; presentation/flow only, no data or privacy changes):**
+   - Root cause: every render swapped `#app` wholesale and nothing restored
+     scroll, so each checkbox tick, gate decision, task toggle and save threw
+     the user back to the top of a long page. All renders now go through
+     `applyView()`: a same-view re-render restores the scroll position; a
+     genuine view change starts at the top.
+   - The who-bar + tabs now sit in a sticky `.spacebar` under the site nav
+     (offset measured from the real nav height, re-synced on resize) — long
+     pages (person detail, SDR journey/activity) no longer lose navigation.
+   - View changes fade/rise in (0.18s); page scrolling is smooth.
+   - Tap targets enlarged: small buttons to 36px min-height, main buttons
+     42px, tab buttons 40px; checklist rows get 8px padding and 18px
+     checkboxes.
+   - Person detail gained a second "← All people" link at the bottom (it was
+     top-only, at the end of an eight-card scroll).
+   - **Settings tab added (SDR + manager spaces):** one card, one link —
+     "Request my data", a mailto to nick@exoenablement.com with subject
+     "Portal data request" and the requester's name/role prefilled in the
+     body (the data-access route from the GDPR pack rights section). Coach
+     space unchanged: Nick is the data contact and already has the Data tab.
+   - Tested: `node --check` on the extracted script, plus a 21-check jsdom
+     smoke run (doors, gate tick → continue, terms page, settings mailtos,
+     artefact submit, journal add, manager journal-privacy, manager re-entry
+     skipping the gate, coach gate pass, person-detail back links) — all
+     passed. Scroll restoration is code-verified only: this sandbox's
+     Chromium is policy-locked and jsdom has no layout, so no real-browser
+     scroll measurement was possible here.
+   - Known remaining friction, deliberately not fixed in this pass (it is
+     behaviour, not presentation): text typed into one card (e.g. artefact
+     feedback) is lost if another action re-renders the view first. Fixing
+     it needs draft persistence — a separate decision.
