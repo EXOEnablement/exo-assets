@@ -63,7 +63,7 @@ Key subtleties from the book:
 - **Attention: talk to the elephant.** Dirksen borrows Haidt's elephant (emotional, automatic brain) and rider (conscious, verbal brain). The elephant is bigger. If the elephant isn't engaged, the rider's intentions lose. Attract attention with stories, surprise, social proof, urgency, puzzles, shiny things — but the attention hook must be *intrinsic to the material*, or it just distracts. Attention is easiest when use is immediate (just-in-time); where it isn't, scenarios simulate the usefulness.
 - **Competition and extrinsic rewards are dangerous attention tools** — they reliably pull focus from the real goal and erode intrinsic motivation. Intrinsic reward needs autonomy and choice.
 
-**For EXO:** This kills the 90-minute slide marathon stone dead. Short inputs, immediate use, story-led (real call recordings are our stories), retrieval built in. And it backs EXO's existing stance: no leaderboards, no rep-vs-rep ranking — Dirksen's caution about competition lands in the same place.
+**For EXO:** This kills the 90-minute slide marathon stone dead. Short inputs, immediate use, story-led (real call recordings are our stories), retrieval built in. Dirksen's caution about competition is the standing design warning for EXO's gamification. *(Position note, 2 December 2026: EXO previously read this as a prohibition — no leaderboards, no rep-vs-rep ranking. Nick reversed that: league tables within a team/cohort, and benchmarking/reporting use of portal data, are now part of the model. Her caution stays in the playbook as the risk to design against, not as a ban.)*
 
 ## 6. Designing for knowledge
 
