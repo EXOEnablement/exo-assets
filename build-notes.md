@@ -218,3 +218,23 @@ trigger stopping non-coaches from ever altering a coach rating.
     2026-12-02), and the second sign-in went straight in. Canonical
     schema updated (exo-assets f27ac317). A third test account
     (test.terms@exoenablement.com) joins the cleanup list.
+
+12. **GDPR decisions settled (2026-12-02)** — Nick approved Toni's
+    recommended position on all seven flagged items: (1) EXO is
+    controller of the portal coaching record (diagnostic stays Client
+    controller / EXO processor under doc 03); (2) first-login tick is
+    acknowledgement, not consent; (3) session notes deleted 90 days
+    after engagement end, up to 24 months only with the Client's written
+    agreement; (4) Track C cert register (name + ref + date) kept 6
+    years; (5) small-team averages suppressed below 3 people — built
+    into the team_focus_summary view (having count(*) >= 3), the
+    manager UI and the in-portal terms page; (6) minimal business
+    record kept 6 years; (7) managers use the same gate/terms as SDRs.
+    Folded into: doc 03 (new portal section 7 + Supabase and GitHub
+    Pages rows in the tools table), the privacy notice, the retention
+    schedule and the processor note — all [DECISION] flags resolved.
+    Cross-client benchmarking standard settled at the same floor: only
+    aggregates, no group under 3, nothing identifiable. Still
+    outstanding before first client use: ICO fee and Supabase DPA
+    acceptance (Nick's admin), solicitor pass over the data documents,
+    test-data cleanup.
