@@ -238,3 +238,26 @@ trigger stopping non-coaches from ever altering a coach rating.
     outstanding before first client use: ICO fee and Supabase DPA
     acceptance (Nick's admin), solicitor pass over the data documents,
     test-data cleanup.
+
+13. **Visual polish pass (2026-12-02)** — Nick's call: the portal's
+    appearance was not yet professional enough to link from the Google
+    Site, so polish came before linking. Styling-led, no behaviour
+    changes (site f83442d6): Georgia serif replaced with a modern sans
+    stack throughout (the single biggest dated-prototype tell); cards
+    gained rounded corners, soft shadow and hairline gold borders;
+    primary buttons are now filled gold (quiet buttons stay outline);
+    tabs became pills with a filled active state; inputs gained radius
+    and gold focus rings; progress bars slimmed with a burgundy-to-gold
+    gradient; sign-in and terms-gate cards got a gold top border and a
+    CSS diamond mark echoing the logo; live mode's page heading now
+    reads "Client Portal" with copy describing the live backend (the
+    old "three doors" heading and the stale "once the backend is
+    switched on" lede only survive in demo mode). Small-team
+    suppression wording from item 12 shipped in the same file. Verified:
+    JS syntax clean, live page byte-identical to the local build, and a
+    browser visual QA of the sign-in screen passed on desktop (heading,
+    card, diamond mark, filled gold button, sans type, nothing broken).
+    Mobile-width rendering was not browser-verified (no viewport
+    control in the test browser); responsive rules are in the CSS.
+    Whether the portal is now presentable enough to link from the
+    Google Site is Nick's judgement call.
