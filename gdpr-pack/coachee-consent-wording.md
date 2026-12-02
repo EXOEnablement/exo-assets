@@ -1,6 +1,6 @@
 # EXO Portal — First-Login Terms Confirmation (SDR & Manager)
 
-**Status: DRAFT for Nick's review — prepared in-house, not legal advice.**
+**Status: DRAFT — prepared in-house, not legal advice. Acknowledgement framing confirmed by Nick 2 December 2026 (decision 2 in the processor note).**
 **Pattern set by Nick, 2 December 2026:** minimise on-screen text. Everything essential lives on a terms page inside the portal. Clicking through and reading it is optional; ticking to confirm "I have read and agree" is essential — nobody proceeds without it.
 **Also revised 2 December 2026 (Nick's direction):** the earlier draft promised "no league table, ever". That promise has been removed. Portal data IS used for benchmarking, reporting and processing, and EXO gamification may include league tables within a team or cohort — disclosed in the terms page (section: How your data is used). Journal privacy and heatmap visibility are unchanged.
 **Built:** this pattern is implemented in portal-v2 (demo mode and wired into the live sign-in route). The gate appears before first entry to the SDR and manager spaces; the coach space is Nick's own and is not gated.

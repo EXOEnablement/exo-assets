@@ -412,7 +412,11 @@ from public.people p
 join public.cohorts c on c.id = p.cohort_id
 left join public.focus_ratings fr on fr.person_id = p.id
 where p.focus_skill is not null
-group by c.team_id, p.focus_skill;
+group by c.team_id, p.focus_skill
+-- Small-team suppression (Nick's decision, 2026-12-02): an average over
+-- one or two people effectively names an individual's rating, so groups
+-- below three people are never returned.
+having count(*) >= 3;
 
 grant select on public.team_focus_summary to authenticated;
 
