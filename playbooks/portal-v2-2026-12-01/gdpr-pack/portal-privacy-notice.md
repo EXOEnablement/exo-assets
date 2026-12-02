@@ -1,6 +1,7 @@
 # EXO Portal — Privacy Notice
 
 **Status: DRAFT for Nick's review — prepared in-house, not legal advice.**
+**Revised 2 December 2026 (Nick's direction):** the earlier draft stated there was no rep-versus-rep ranking anywhere in the portal. That prohibition has been reversed: portal data is used for benchmarking, reporting and processing, and gamification may include league tables within a team or cohort (see "Why it's held" below). The visibility rules for journals, session notes and individual heatmap scores are unchanged.
 **Scope:** This notice is for the live portal (Supabase backend). The demo version of the portal runs entirely in your own browser with fictional data and stores nothing on EXO's systems — this notice applies once you have a real login.
 **Alignment:** Written to match EXO's client data position (client pack document 03, *Data and Recordings*) and to describe only what the portal's database rules (row-level security) actually enforce. If the two ever disagree, the stricter statement wins until Nick corrects one of them.
 
@@ -34,7 +35,7 @@ This is enforced by the database, not just by the screens. The rules below are w
 
 **Your coach (Nick)** sees your full coaching record, your heatmap scores and evidence, and can read manager reflections. **Your coach cannot read your journal.** Journal entries are returned by the database to your login only — not to the coach, not to your manager, not to anyone else.
 
-**Your manager** sees, for their own team only: names, current stage and stage progress, gate outcomes, your focus skill area, artefacts your coach has specifically marked as shared, and team-level averages for focus-skill ratings. Your manager **cannot** see: session notes of any kind, your journal, your individual ratings, your individual self-assessment scores, your tasks, your checklists in detail, your resources, or your individual heatmap scores. There is no rep-versus-rep ranking anywhere in the portal, and managers cannot produce one from what they can see.
+**Your manager** sees, for their own team only: names, current stage and stage progress, gate outcomes, your focus skill area, artefacts your coach has specifically marked as shared, and team-level averages for focus-skill ratings. Your manager **cannot** see: session notes of any kind, your journal, your individual ratings, your individual self-assessment scores, your tasks, your checklists in detail, your resources, or your individual heatmap scores. Separately, EXO may present gamified league standings within a team or cohort, built from programme measures such as stage progress and gate outcomes. League standings never expose anything in the cannot-see list above.
 
 > **[DECISION FOR NICK]** The team average is a real average — but on a very small team (one or two people working on the same focus skill) an average can effectively reveal an individual's rating. Decide before launch whether to suppress team averages below a minimum group size (e.g. fewer than 3 people). The schema does not currently do this. See processor note, item 5.
 
@@ -47,6 +48,8 @@ This is enforced by the database, not just by the screens. The rules below are w
 > **Framing A (Client is controller, EXO processor):** your employer provides your data to the portal so EXO can deliver the coaching it has bought. EXO processes it only on your employer's documented instructions, under the contract between your employer and EXO.
 >
 > **Framing B (EXO is controller for the coaching record):** EXO holds your coaching record to deliver coaching to you — on the basis of the contract with your employer and EXO's legitimate interests in running an effective, evidenced coaching programme. Your journal is different: it exists purely for you, is never used for any other purpose, and you can delete it at any time.
+>
+> **Benchmarking, reporting and processing (both framings).** Portal data is used to report on individual, team and programme progress; to benchmark a team or cohort's progress; and, for gamification, to maintain progress levels and league standings within a team or cohort. Where EXO benchmarks across different clients, the data is anonymised before any such use — no individual and no client team is identifiable in a cross-client benchmark. **[FLAGGED DRAFTING POSITION for Nick: anonymisation before any cross-client benchmark use is stated here as a requirement. The anonymisation standard itself — minimum group sizes, what counts as identifiable — still needs settling in the client terms.]**
 >
 > Either way: nothing in the portal is used for marketing, nothing is sold, and nothing is used to train AI models. If AI-assisted analysis of call transcripts is part of your programme, that happens under document 03 (transcripts masked first, named tools only, no training on client data) — the portal itself sends no data to any AI tool.
 

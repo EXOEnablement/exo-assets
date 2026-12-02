@@ -1,6 +1,12 @@
 # EXO Portal v2 — Build Notes
 
 **Pass date:** 1 December 2026
+**Update 2 December 2026:** Nick reversed the no-league-table position. Portal data
+will be used for benchmarking, reporting and processing, and a gamification league
+table is a designed future feature (Remaining build list, item 7). The GDPR pack
+(privacy notice + first-login wording) was revised the same day to disclose this
+honestly; journal privacy, manager visibility rules and heatmap visibility are
+unchanged.
 **Target URL (unlisted):** https://exoenablement.github.io/portal-v2.html — no nav links
 from any other page; portal.html (v1 prototype) untouched and still live.
 **Push status:** the GitHub push of portal-v2.html was attempted on 1 Dec and the
@@ -37,7 +43,8 @@ lockup header, no text wordmark, mobile pass), three role-separated spaces:
 - **SDR** — own journey only: stage checklists, artefact submission per stage, gate
   status + coach feedback, focus skill with self-rating and level progress
   (levels/attributes from gates passed and artefacts reviewed; gold only for earned
-  levels, everything else white; no leaderboard anywhere), portfolio page (reviewed
+  levels, everything else white; personal levels only in this pass — a league table
+  is a designed future feature, see Remaining build list item 7), portfolio page (reviewed
   artefacts + feedback — their proof of craft), shared session notes, own tasks,
   between-session prompt, private journal (theirs alone — the coach sees only that
   entries exist), repeat self-assessment with movement vs first, own heatmap scores
@@ -97,3 +104,26 @@ trigger stopping non-coaches from ever altering a coach rating.
    lesson library — only from sessions already delivered, per the cohort map rule.
 6. **Gate language decision** (cohort map open item): "gate" vs checkpoint / proof
    point / craft check — needed before buyer-facing use of v2.
+7. **League table (gamification) + benchmarking/reporting data uses** — designed
+   future feature, added 2 Dec 2026 on Nick's direction (reversing the previous
+   no-leaderboard position; not built in this pass). Portal data is to be used for
+   benchmarking, reporting and processing; the league is the gamification surface
+   for that inside a team/cohort. Open design questions to settle before building:
+   - **Ranked on what?** Candidate measures: stage progress, gates passed, artefact
+     throughput, focus-skill movement. What is never league material: journal
+     content, session notes, individual heatmap scores (visibility rules unchanged).
+   - **Visible to whom?** SDRs within their own cohort only, or managers and the
+     coach too? Cross-cohort standings, or strictly within a team?
+   - **Opt-outs:** can an individual SDR opt out of standings (and appear as
+     anonymised/absent rather than ranked last)? Can a client organisation opt its
+     whole team out at contract stage? How do opt-outs interact with the
+     first-login acknowledgement, which now discloses league use?
+   - **Cross-client benchmarking:** anonymisation standard before any cross-client
+     use (minimum group size, identifiability test) — flagged in the privacy notice
+     as a drafting position needing settlement in the client terms.
+   - **Small-team identification:** with 1–2 people sharing a measure, standings
+     and averages identify individuals — same open question as the team-average
+     suppression decision in the GDPR pack.
+   - **Reset rhythm:** per stage, per cohort, or rolling? Does a coached-retry
+     gate count against a standing, and if so, how does that sit with "gate as
+     proof of craft, not a fail mark"?
