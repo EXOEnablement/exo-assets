@@ -1,46 +1,38 @@
-# EXO Portal — First-Login Acknowledgement (SDR)
+# EXO Portal — First-Login Terms Confirmation (SDR & Manager)
 
 **Status: DRAFT for Nick's review — prepared in-house, not legal advice.**
-**Revised 2 December 2026 (Nick's direction):** the earlier draft promised "no league table, ever". That promise has been removed. Portal data IS used for benchmarking, reporting and processing, and EXO gamification may include league tables within a team or cohort — disclosed honestly in section 2 below. Journal privacy (promise 1) and heatmap visibility (promise 2) are unchanged.
-**Purpose:** The exact text an SDR sees and accepts the first time they log in to the live portal. A manager version should mirror the sections that apply to them (their reflections are readable by the coach; they never see individual data) — flagged below, not yet drafted.
+**Pattern set by Nick, 2 December 2026:** minimise on-screen text. Everything essential lives on a terms page inside the portal. Clicking through and reading it is optional; ticking to confirm "I have read and agree" is essential — nobody proceeds without it.
+**Also revised 2 December 2026 (Nick's direction):** the earlier draft promised "no league table, ever". That promise has been removed. Portal data IS used for benchmarking, reporting and processing, and EXO gamification may include league tables within a team or cohort — disclosed in the terms page (section: How your data is used). Journal privacy and heatmap visibility are unchanged.
+**Built:** this pattern is implemented in portal-v2 (demo mode and wired into the live sign-in route). The gate appears before first entry to the SDR and manager spaces; the coach space is Nick's own and is not gated.
 
-> **Framing note for Nick (not shown to the SDR):** This is deliberately drafted as an *acknowledgement*, not a blanket "consent". For employees, consent is a shaky lawful basis (your employer bought the coaching; you can't meaningfully refuse it), and document 03 already puts the transparency duty on the Client via the Rep Transparency Notice. This wording gives the SDR a clear, honest account and a genuine promise about the journal and heatmap. If you want any element to be true opt-in consent (e.g. anything optional added later), it must be separable from this acknowledgement — one tick box must never cover both. Decision flagged in the processor note, item 2.
-
----
-
-## The wording (shown in the portal)
-
-### Before we start — how this portal treats your information
-
-This portal is your coaching space. It holds your stage progress, the work you submit, your coach's feedback, and your reflections. Three things are worth knowing before you use it, because they're promises, not features:
-
-**1. Your journal is yours. Full stop.**
-Anything you write in your journal can be read by you and nobody else — not your coach, not your manager. The database is built that way; it isn't a setting someone can switch off. Write honestly.
-
-**2. Your heatmap is between you and your coach.**
-Your Trust Heatmap scores are visible to you and your coach, Nick — nobody else. Your manager never sees your individual scores. What your manager sees is team-level information: stages, gate outcomes, and averages across the team.
-
-Two further uses of your data, stated plainly so neither is a surprise:
-
-**Benchmarking, reporting and processing.** Your portal data is used to report on progress — yours, your team's and the programme's — and to benchmark it: how this team is progressing, and how cohorts compare. Where EXO benchmarks across different clients' teams, the data is anonymised first — no individual and no team is identifiable in a cross-client benchmark.
-
-**Gamification.** EXO coaching uses gamification: progress levels, and league tables within a team or cohort, built from programme measures recorded in the portal (for example stage progress and gate outcomes). A league table never contains your journal, your session notes or your individual heatmap scores — those stay exactly as private as promises 1 and 2 say.
-
-**3. You see your feedback before anyone else does.**
-Artefacts you submit are reviewed by your coach, and you see the feedback. Your manager only sees an artefact if your coach deliberately marks it as shared — and your session notes, tasks and self-assessments are never visible to your manager at all. One honesty note: your coach keeps some private working notes from sessions, as any coach does. Everything written *to* you, you can read.
-
-Your information is used for your coaching, and for the benchmarking, reporting, processing and gamification described above. It is never used for marketing, never sold, and never used to train AI. At the end of the programme you'll be offered a copy of your journal and your portfolio before they're deleted.
-
-The full privacy notice is [here]. If anything in it doesn't match what you experience in this portal, tell Nick — nick@exoenablement.com — because that would mean something's broken, not that the promise changed.
-
-**[Button: I understand — take me to my portal]**
+> **Framing note for Nick (not shown to users):** The tick evidences two things: agreement to the Portal Terms (the terms of use) and acknowledgement of the Privacy Notice. It is deliberately *not* framed as GDPR "consent" — for employees, consent is a shaky lawful basis (your employer bought the coaching; you can't meaningfully refuse it), and document 03 already puts the transparency duty on the Client via the Rep Transparency Notice. If anything optional is added later that genuinely needs opt-in consent, it must have its own separate tick — one box must never cover both. Decision flagged in the processor note, item 2.
 
 ---
 
-## Manager version — to draft (flagged, not written yet)
+## The gate screen (exact text, as built)
 
-Same structure, three promises adjusted:
+> ## Before you go in
+>
+> Everything essential — what is held on you, who can see it, and how it is used — is in the portal terms.
+>
+> **[Button: Read the terms]** *(opens the terms page; optional)*
+>
+> ☐ **I confirm I have read and agree to the Portal Terms & Privacy Notice.**
+>
+> **[Button: Continue]** *(disabled until the box is ticked)* · [Back]
 
-1. What you see is your team's stages, gate outcomes, shared artefacts and team averages — and that's the ceiling, enforced by the database.
-2. Your own reflections in the portal can be read by your coach. Nothing else you write exists in the portal.
-3. You will never be shown an individual's journal, session notes, ratings, self-assessments or heatmap scores — so don't ask the coach to work around it; the system can't comply even if he wanted it to.
+Confirmations are recorded per person with a timestamp and the terms version (current version: 2 December 2026). If the terms change materially, the version changes and everyone is asked to confirm again before continuing.
+
+## The terms page
+
+The full **Portal Terms & Privacy Notice** sits behind the "Read the terms" button and carries everything essential: what the portal holds; who sees what (you / coach / manager, including the coach's private working notes and the journal rule — the database returns no journal entries to the coach's login); how data is used (coaching; benchmarking, reporting and processing, with anonymisation before any cross-client benchmark; gamification including league tables, which never contain journal entries, session notes or individual heatmap scores; never marketing, never sold, never used to train AI; no recordings stored, no AI processing of portal data); how long it is kept (journal offered back then deleted at programme end; login deleted within 30 days; the rest per the retention schedule); rights and the data contact (nick@exoenablement.com, answered within five working days); and the changes rule above.
+
+The canonical text lives in the portal itself (`renderTermsPage()` in portal-v2.html) and mirrors `portal-privacy-notice.md` in this pack. If the two ever diverge, the privacy notice in this pack is the drafting source and the portal text gets corrected to match.
+
+## Manager version
+
+Managers get the same gate and the same terms page — no separate document. Their specifics (what they can and cannot see; their reflections are readable by the coach) are covered inside the terms page's "Who sees what" section.
+
+## Live-mode requirement (before real data)
+
+In demo mode the confirmation is stored in the browser. In live mode the confirmation must be recorded server-side (person, terms version, timestamp) in Supabase before the portal is used with real coachees — noted in build-notes.md. A browser-only record is not an audit trail.
